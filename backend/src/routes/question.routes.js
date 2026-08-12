@@ -7,10 +7,14 @@ const {
     getQuestionsByTopic
 } = require("../controllers/question.controller");
 
+const {
+    validateQuestion
+} = require("../middleware/validationMiddleware");
+
 const router = express.Router();
 
 // Create a question
-router.post("/", createQuestion);
+router.post("/", validateQuestion, createQuestion);
 
 // Get all questions
 router.get("/", getQuestions);
